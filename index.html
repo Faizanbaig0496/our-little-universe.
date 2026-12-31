@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08060a">
+<title>Our Little Universe — Swass</title>
+<style>
+:root{--pink:#ff6eae;--soft:#e9bfd2;--bg:#08060a;--panel:#100c12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Georgia,"Times New Roman",serif}body.waiting main{visibility:hidden}body.waiting{overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#fff 0.7px,transparent .9px),radial-gradient(#ff8fbd 0.8px,transparent 1px);background-size:83px 83px,137px 137px;background-position:0 0,45px 62px}
+main{position:relative;max-width:1180px;margin:auto;padding:clamp(22px,5vw,64px) clamp(14px,3vw,34px) 70px}
+.hero{text-align:center;padding:clamp(55px,12vw,130px) 12px 70px}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--pink)}
+h1{font-size:clamp(42px,8vw,88px);font-weight:normal;line-height:1.02;margin:18px 0;color:#fff;text-shadow:0 0 28px #ff6eae55}
+h1 span{color:var(--pink);font-style:italic}
+.subtitle{font:14px/1.9 Arial,sans-serif;letter-spacing:.08em;color:#cbb9c4;max-width:580px;margin:0 auto}
+.section{margin:48px 0 72px}
+.section-head{text-align:center;margin-bottom:24px}
+.section-head .eyebrow{margin-bottom:10px}
+h2{font-size:clamp(27px,4vw,42px);font-weight:normal;margin:0}
+.note{font:12px/1.7 Arial,sans-serif;color:#a995a1;text-align:center;margin:12px auto 0;max-width:650px}
+.music-area{min-height:116px;background:#000;border:1px solid #251723;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;box-shadow:0 0 30px #ff4d9b12}.music-area span{font:11px/1.8 Arial,sans-serif;letter-spacing:.22em;color:#bd91a8;text-transform:uppercase}.music-area audio{width:min(100%,520px);height:38px}
+
+/* Hybrid gallery: collage, floating frames and 3D depth */
+.memory-stage{position:relative;width:min(100%,900px);height:clamp(430px,76vw,650px);margin:0 auto;perspective:1400px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#21111d 0%,#09070b 68%);border:1px solid #392333;box-shadow:0 18px 65px #ff4d9b18}
+.memory-stage:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 50%,#ff6eae18,transparent 55%);pointer-events:none}
+.memory-card{position:absolute;left:50%;top:50%;width:clamp(105px,22vw,205px);height:clamp(145px,31vw,270px);padding:6px;background:linear-gradient(145deg,#fff,#d9c6d0);box-shadow:0 14px 40px #000a,0 0 22px #ff6eae22;border-radius:3px;transform-style:preserve-3d;opacity:0;will-change:transform,opacity;transition:transform 1.35s cubic-bezier(.2,.75,.2,1),opacity 1s ease,filter 1.2s ease;filter:saturate(.9)}
+.memory-card img{display:block;width:100%;height:100%;object-fit:cover;background:#171018}
+.memory-card.show{opacity:1}
+.memory-card.hero-card{width:clamp(150px,31vw,270px);height:clamp(205px,43vw,355px);z-index:7;box-shadow:0 22px 65px #000c,0 0 35px #ff6eae33}
+.memory-card.back-card{filter:saturate(.75) brightness(.8)}
+.memory-card.float-card{animation:memoryFloat 5.8s ease-in-out infinite}
+@keyframes memoryFloat{0%,100%{translate:0 0}50%{translate:0 -13px}}
+.slide-count{position:absolute;z-index:8;right:14px;bottom:13px;padding:7px 11px;background:#08060acc;border:1px solid #ffffff24;color:#f5dce8;font:10px Arial,sans-serif;letter-spacing:.16em}
+.gallery-hint{position:absolute;z-index:8;left:14px;bottom:13px;color:#f5dce8aa;font:9px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:600px){.memory-stage{height:clamp(410px,118vw,560px)}.memory-card{width:clamp(100px,29vw,150px);height:clamp(138px,40vw,205px)}.memory-card.hero-card{width:clamp(145px,40vw,205px);height:clamp(195px,54vw,275px)}}
+@media(prefers-reduced-motion:reduce){.memory-card{transition:none;animation:none}}
+
+.slide-caption{margin:15px auto 0;text-align:center;color:#a995a1;font:11px/1.7 Arial,sans-serif;letter-spacing:.12em}
+@media(prefers-reduced-motion:reduce){.slideshow img{transition:none}}
+.quote{max-width:800px;margin:0 auto;text-align:center;padding:42px 22px;border-top:1px solid #392333;border-bottom:1px solid #392333;color:#f5dce8;font-size:clamp(22px,3.4vw,34px);font-style:italic;line-height:1.55}
+.quote small{display:block;margin-top:20px;font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);font-style:normal}
+.footer{text-align:center;padding:45px 10px 20px;color:#a995a1;font:11px/1.9 Arial,sans-serif;letter-spacing:.12em}
+.heart{color:var(--pink)}
+@media(max-width:600px){main{padding-left:12px;padding-right:12px}.section{margin:38px 0 55px}.hero{padding-top:70px}.slideshow{aspect-ratio:3/4;max-height:70vh}}
+
+#countdown-screen{position:fixed;z-index:10;inset:0;display:none;min-height:100svh;background:#08060a;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
+body.waiting #countdown-screen{display:flex}
+#countdown-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 0.8px,transparent 1px),radial-gradient(#ff8fbd 1px,transparent 1.2px);background-size:73px 73px,121px 121px;background-position:12px 18px,44px 63px}
+.countdown-inner{position:relative;max-width:720px;width:100%}
+.countdown-kicker{font:11px/1.6 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--pink)}
+.countdown-title{font-size:clamp(38px,8vw,76px);font-weight:normal;line-height:1.08;margin:20px 0 12px}
+.countdown-title em{color:var(--pink)}
+.countdown-sub{font:13px/1.8 Arial,sans-serif;color:#cbb9c4;letter-spacing:.06em}
+.countdown-clock{display:flex;justify-content:center;gap:clamp(8px,3vw,24px);margin:42px auto 0}
+.countdown-unit{min-width:clamp(58px,12vw,110px);padding:15px 8px;background:#100c12;border:1px solid #392333;box-shadow:0 0 25px #ff4d9b12}
+.countdown-number{display:block;font:clamp(27px,6vw,48px)/1.1 Georgia,serif;color:#fff}
+.countdown-label{display:block;margin-top:8px;font:9px Arial,sans-serif;letter-spacing:.18em;color:#bd91a8}
+.countdown-footer{margin-top:35px;font:11px/1.8 Arial,sans-serif;letter-spacing:.16em;color:#a995a1}
+@media(max-width:420px){.countdown-clock{gap:6px}.countdown-unit{min-width:0;flex:1;padding:13px 4px}.countdown-label{font-size:8px}}
+</style>
+</head>
+<body>
+<div id="countdown-screen">
+  <div class="countdown-inner">
+    <div class="countdown-kicker">A new chapter is almost here</div>
+    <div class="countdown-title">Something special<br><em>is waiting for you.</em></div>
+    <div class="countdown-sub">OUR LITTLE UNIVERSE · MADE FOR SWASS</div>
+    <div class="countdown-clock">
+      <div class="countdown-unit"><span class="countdown-number" id="days">00</span><span class="countdown-label">DAYS</span></div>
+      <div class="countdown-unit"><span class="countdown-number" id="hours">00</span><span class="countdown-label">HOURS</span></div>
+      <div class="countdown-unit"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">MINUTES</span></div>
+      <div class="countdown-unit"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">SECONDS</span></div>
+    </div>
+    <div class="countdown-footer">OPENING AT MIDNIGHT · 1 JANUARY 2027</div>
+  </div>
+</div>
+<main>
+  <header class="hero">
+    <div class="eyebrow">A little universe made for you</div>
+    <h1>Our Little <span>Universe</span></h1>
+    <p class="subtitle">For Swass · A collection of moments, smiles, and little pieces of 2026 that mean so much.</p>
+  </header>
+
+  <section class="section" aria-label="Background music">
+    <div class="section-head">
+      <div class="eyebrow">The soundtrack of us</div>
+      <h2>Our Song</h2>
+    </div>
+    <div class="music-area"><audio id="memory-music" src="music/our-song.mp3" autoplay loop controls preload="auto"></audio><span id="music-note">OUR SONG · PLAYING IN THE BACKGROUND</span></div>
+  </section>
+
+  <section class="section" aria-label="Our photo memories">
+    <div class="section-head">
+      <div class="eyebrow">Every picture holds a feeling</div>
+      <h2>Our 2026 Memories</h2>
+      <p class="note">50 memories together in a living collage — floating, overlapping and moving through 3D space.</p>
+    </div>
+    <div class="memory-stage" id="memory-stage" aria-label="Animated collage of 50 photo memories">
+      <span class="gallery-hint">50 MOMENTS · ONE LITTLE UNIVERSE</span>
+      <span class="slide-count" id="slide-count">01–09 / 50</span>
+    </div>
+    <p class="slide-caption">A LITTLE MOMENT · A FOREVER MEMORY</p>
+  </section>
+
+  <section class="section">
+    <div class="quote">
+      “2026 gave me many memories, but you were my favourite part.”
+      <small>For Swass · With love</small>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="quote">
+      “In a world that keeps changing, you are one of my favourite constants.”
+      <small>Always you</small>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="quote">
+      “Here's to every smile we shared, and every beautiful moment still waiting for us.”
+      <small>Our next chapter</small>
+    </div>
+  </section>
+
+  <footer class="footer">
+    MADE WITH LOVE <span class="heart">♥</span> FOR SWASS<br>
+    OUR LITTLE UNIVERSE · 2026
+  </footer>
+</main>
+<script>
+(function(){
+  // Midnight in India Standard Time: 1 January 2027, 00:00 IST.
+  const launchTime = Date.UTC(2026, 11, 31, 18, 30, 0);
+  const body = document.body;
+  const screen = document.getElementById('countdown-screen');
+  const fields = {
+    days: document.getElementById('days'),
+    hours: document.getElementById('hours'),
+    minutes: document.getElementById('minutes'),
+    seconds: document.getElementById('seconds')
+  };
+  let clock;
+  function unlock(){
+    body.classList.remove('waiting');
+    screen.style.display = 'none';
+    document.documentElement.style.overflow = '';
+    clearInterval(clock);
+  }
+  function tick(){
+    const remaining = launchTime - Date.now();
+    if(remaining <= 0){ unlock(); return; }
+    body.classList.add('waiting');
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    fields.days.textContent = String(days).padStart(2,'0');
+    fields.hours.textContent = String(hours).padStart(2,'0');
+    fields.minutes.textContent = String(minutes).padStart(2,'0');
+    fields.seconds.textContent = String(seconds).padStart(2,'0');
+  }
+  clock = setInterval(tick, 250);
+  tick();
+
+  // Nine memories stay visible together while the full set of 50 rotates through.
+  // Each arrangement blends cinematic collage, floating frames and 3D depth.
+  const stage=document.getElementById('memory-stage');
+  const counter=document.getElementById('slide-count');
+  const total=50, visible=9, cards=[];
+  let batch=0;
+  const layouts=[
+    [[0,0,0,0,0,1],[-31,-25,-13,-12,-15,.82],[31,-25,13,12,15,.82],[-34,20,-19,-14,12,.76],[34,20,19,14,-12,.76],[-18,-43,-25,-20,20,.60],[18,-43,25,20,-20,.60],[-19,42,-28,-16,-18,.62],[19,42,28,16,18,.62]],
+    [[0,0,0,0,0,1],[-33,-18,-18,-18,12,.78],[33,-18,18,18,-12,.78],[-36,25,-22,-12,-14,.72],[36,25,22,12,14,.72],[-17,-43,-28,-22,-20,.60],[17,-43,28,22,20,.60],[-17,43,-30,-17,18,.60],[17,43,30,17,-18,.60]],
+    [[0,0,0,0,0,1],[-32,-27,-15,-15,18,.80],[32,-27,15,15,-18,.80],[-35,18,-22,-18,-10,.75],[35,18,22,18,10,.75],[-18,-44,-30,-18,14,.58],[18,-44,30,18,-14,.58],[-18,42,-30,-18,-16,.60],[18,42,30,18,16,.60]]
+  ];
+  for(let i=0;i<visible;i++){
+    const card=document.createElement('div'); card.className='memory-card';
+    const img=document.createElement('img'); img.alt='Memory '+(i+1)+' of 50';
+    card.appendChild(img); stage.appendChild(card); cards.push({card,img});
+  }
+  function photoPath(n){return 'photos/photo '+(n+1)+'.jpg';}
+  function loadBatch(){
+    const first=(batch*9)%total, layout=layouts[batch%layouts.length];
+    cards.forEach((item,i)=>{
+      const index=(first+i)%total;
+      item.card.classList.remove('show');
+      item.img.onload=()=>item.card.classList.add('show');
+      item.img.onerror=()=>item.card.classList.add('show');
+      item.img.alt='Our memory '+(index+1)+' of 50';
+      item.img.src=photoPath(index);
+      const [x,y,rot,ry,rx,scale]=layout[i];
+      item.card.style.zIndex=String(i===0?7:6-i);
+      item.card.style.transform=`translate(-50%,-50%) translate3d(${x}%,${y}%,${i===0?75:-i*24}px) rotate(${rot}deg) rotateY(${ry}deg) rotateX(${rx}deg) scale(${scale})`;
+      item.card.classList.toggle('hero-card',i===0);
+      item.card.classList.toggle('back-card',i>4);
+      item.card.classList.toggle('float-card',i!==0);
+    });
+    counter.textContent='MEMORY SET '+String((batch%6)+1)+' / 6';
+    batch++;
+  }
+  loadBatch();
+  setInterval(loadBatch,5200);
+
+  // Try autoplay; Android browsers may allow sound after the visitor's first tap.
+  const music=document.getElementById('memory-music');
+  const musicNote=document.getElementById('music-note');
+  function tryMusic(){
+    if(!music)return;
+    const attempt=music.play();
+    if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{if(musicNote)musicNote.textContent='OUR SONG · SOUND MAY START AFTER YOUR FIRST TAP';});
+  }
+  tryMusic();
+  document.addEventListener('pointerdown',tryMusic,{once:true});
+})();
+</script>
+</body>
+</html>
